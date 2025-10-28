@@ -1,0 +1,177 @@
+# Create a clean, complete HTML file for GitHub Pages
+file_path = '/home/user/github_index.html'
+
+with open(file_path, 'w', encoding='utf-8') as f:
+    f.write('''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Budget Meal Planner - Nashville</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh}
+.container{max-width:100%;background:#fff}header{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:20px 15px;text-align:center}h1{font-size:1.5em;margin:0 0 8px}header p{font-size:.9em;opacity:.95}
+.tabs{display:flex;background:#f8f9fa;border-bottom:2px solid #dee2e6;overflow-x:auto}.tab{flex:1;min-width:60px;padding:15px 8px;text-align:center;cursor:pointer;background:#f8f9fa;border:none;font-size:1.3em;color:#495057}.tab.active{background:#fff;color:#667eea;border-bottom:3px solid #667eea}
+.content{padding:15px;padding-bottom:40px}.tab-content{display:none}.tab-content.active{display:block}h2{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:18px;border-radius:10px;margin-bottom:18px;text-align:center;font-size:1.2em}
+.cat{background:#f8f9fa;border-radius:10px;padding:15px;border-left:4px solid #667eea;margin-bottom:15px}.cat h3{color:#667eea;margin:0 0 12px;font-size:1.05em}
+.item{padding:12px;background:#fff;margin-bottom:8px;border-radius:8px;display:flex;align-items:center;cursor:pointer;min-height:48px}.item input{margin-right:12px;width:24px;height:24px;flex-shrink:0;-webkit-appearance:none;appearance:none;border:2px solid #667eea;border-radius:4px;background:#fff;position:relative;cursor:pointer}
+.item input:checked{background:#667eea}.item input:checked::after{content:'✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:16px;font-weight:700}.item span{font-size:.95em;line-height:1.4}.item.checked{opacity:.5;text-decoration:line-through}
+.step{background:#e7f3ff;border-left:4px solid #2196F3;padding:15px;border-radius:10px;margin-bottom:15px}.step h4{color:#1976D2;margin:10px 0;font-size:1.05em}.badge{background:#2196F3;color:#fff;padding:6px 12px;border-radius:15px;font-size:.85em;display:inline-block;font-weight:700;margin-bottom:10px}
+.day{background:#f8f9fa;border-radius:10px;padding:15px;border-left:5px solid #667eea;margin-bottom:15px}.day h3{color:#667eea;margin:0 0 10px;font-size:1.1em}.day p{margin-bottom:6px;font-size:.95em;line-height:1.5}
+.rec{background:#f8f9fa;padding:12px;border-radius:8px;margin-bottom:8px;font-size:.95em;border-left:3px solid #667eea}
+.tip{background:#fff3cd;border-left:4px solid #ffc107;padding:15px;border-radius:10px;margin-bottom:15px}.tip h4{color:#856404;margin:0 0 10px;font-size:1.05em}.tip p{line-height:1.7;font-size:.95em}
+.res{background:#f8f9fa;padding:15px;border-radius:10px;margin-bottom:15px;border-left:4px solid #28a745}.res h4{color:#28a745;margin:0 0 10px;font-size:1.05em}.res p{margin-bottom:6px;line-height:1.5;font-size:.95em}.res a{color:#1976D2;text-decoration:none;font-weight:700}
+.res ul{margin-left:18px;line-height:1.6;font-size:.9em}.res ul li{margin-bottom:5px}
+</style>
+</head>
+<body>
+<div class="container">
+<header><h1>🍽️ Budget Meal Planner</h1><p>Nashville Edition • $50-75/week</p></header>
+<div class="tabs">
+<button class="tab active" onclick="openTab(event,'shopping')">🛒</button>
+<button class="tab" onclick="openTab(event,'prep')">📋</button>
+<button class="tab" onclick="openTab(event,'plan')">📅</button>
+<button class="tab" onclick="openTab(event,'recipes')">👨‍🍳</button>
+<button class="tab" onclick="openTab(event,'tips')">💡</button>
+<button class="tab" onclick="openTab(event,'resources')">🤝</button>
+</div>
+<div class="content">
+<div id="shopping" class="tab-content active">
+<h2>Shopping List ($50-75)</h2>
+<div class="cat"><h3>Proteins</h3>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>2 lbs dried beans</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>1 lb lentils</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>2 lbs chicken thighs</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>1 dozen eggs</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>1 lb ground beef</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Peanut butter</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Hot dogs</span></div>
+</div>
+<div class="cat"><h3>Grains</h3>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>5 lbs rice</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>2 lbs pasta</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>2 lbs potatoes</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Oats</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Bread</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Hot dog buns</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Pancake mix</span></div>
+</div>
+<div class="cat"><h3>Vegetables</h3>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>3 lbs onions</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>1 lb carrots</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Cabbage</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Frozen mixed veg</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Frozen corn</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Garlic</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>2 cans tomatoes</span></div>
+</div>
+<div class="cat"><h3>Dairy</h3>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Milk</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Cheese</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Butter</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Oil</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Ketchup, mustard</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Spices</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Syrup</span></div>
+</div>
+<div class="cat"><h3>Fruits</h3>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Bananas</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Apples</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Pasta sauce</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Jam</span></div>
+</div>
+</div>
+<div id="prep" class="tab-content">
+<h2>Sunday Meal Prep</h2>
+<div class="step"><div class="badge">30 min</div><h4>🍗 Proteins</h4>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Cook beans (1.5-2 hrs)</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Bake chicken (40 min)</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Brown ground beef</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Boil 6 eggs</span></div>
+</div>
+<div class="step"><div class="badge">20 min</div><h4>🥕 Vegetables</h4>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Chop onions</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Prep carrots</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Shred cabbage</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Cube potatoes</span></div>
+</div>
+<div class="step"><div class="badge">40 min</div><h4>🍚 Grains</h4>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Cook 6 cups rice</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Make overnight oats (4-5 jars)</span></div>
+</div>
+<div class="step"><div class="badge">30 min</div><h4>🥞 Breakfasts</h4>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Batch 20-24 pancakes, freeze</span></div>
+<div class="item" onclick="check(this)"><input type="checkbox"><span>Make breakfast sandwiches</span></div>
+</div>
+</div>
+<div id="plan" class="tab-content">
+<h2>7-Day Meal Plan</h2>
+<div class="day"><h3>Monday</h3><p><strong>B:</strong> Overnight oats</p><p><strong>L:</strong> PB&J with apples</p><p><strong>D:</strong> Mac & cheese</p></div>
+<div class="day"><h3>Tuesday</h3><p><strong>B:</strong> Pancakes (frozen!)</p><p><strong>L:</strong> Hot dogs</p><p><strong>D:</strong> Chicken nuggets</p></div>
+<div class="day"><h3>Wednesday</h3><p><strong>B:</strong> Scrambled eggs</p><p><strong>L:</strong> Pizza bagels</p><p><strong>D:</strong> Tacos</p></div>
+<div class="day"><h3>Thursday</h3><p><strong>B:</strong> Overnight oats</p><p><strong>L:</strong> Leftover tacos</p><p><strong>D:</strong> Pasta</p></div>
+<div class="day"><h3>Friday</h3><p><strong>B:</strong> Pancakes</p><p><strong>L:</strong> Hot dogs</p><p><strong>D:</strong> Fried rice</p></div>
+<div class="day"><h3>Saturday</h3><p><strong>B:</strong> Eggs & toast</p><p><strong>L:</strong> Pizza bagels</p><p><strong>D:</strong> Baked chicken</p></div>
+<div class="day" style="background:#e7f3ff"><h3 style="color:#1976D2">Sunday - Prep Day!</h3><p><strong>B:</strong> Pancakes (extra!)</p><p><strong>L:</strong> Leftover chicken</p><p><strong>D:</strong> Bean soup</p><p style="background:#2196F3;color:#fff;padding:10px;border-radius:8px"><strong>PM:</strong> Meal prep session!</p></div>
+</div>
+<div id="recipes" class="tab-content">
+<h2>14 Budget Recipes</h2>
+<div class="rec">🥞 Pancakes - $0.40/serving</div>
+<div class="rec">🌭 Hot Dogs - $0.60/serving</div>
+<div class="rec">🧀 Mac & Cheese - $0.65/serving</div>
+<div class="rec">🍕 Pizza Bagels - $0.50/serving</div>
+<div class="rec">🥚 Scrambled Eggs - $0.45/serving</div>
+<div class="rec">🍗 Chicken Nuggets - $1.20/serving</div>
+<div class="rec">🥣 Overnight Oats - $0.40/serving</div>
+<div class="rec">🍲 Bean Soup - $0.50/serving</div>
+<div class="rec">🍝 Pasta & Sauce - $0.75/serving</div>
+<div class="rec">🍗 Baked Chicken - $1.50/serving</div>
+<div class="rec">🍚 Fried Rice - $0.60/serving</div>
+<div class="rec">🌮 Beef Tacos - $1.25/serving</div>
+<div class="rec">🥘 Lentil Curry - $0.55/serving</div>
+<div class="rec">🥪 PB&J - $0.35/serving</div>
+</div>
+<div id="tips" class="tab-content">
+<h2>Tips & Tricks</h2>
+<div class="tip"><h4>👶 Kid-Friendly</h4><p>• Let kids help prep<br>• Use dips<br>• Make food fun<br>• Serve new with favorites</p></div>
+<div class="tip"><h4>💰 Save Money</h4><p>• Buy store brands<br>• Shop sales<br>• Buy in bulk<br>• Choose frozen veg</p></div>
+<div class="tip"><h4>🍳 Cooking</h4><p>• Batch cook beans<br>• Freeze extras<br>• Double recipes<br>• Prep Sundays</p></div>
+</div>
+<div id="resources" class="tab-content">
+<h2>🤝 Nashville Food Resources</h2>
+<p style="background:#e7f3ff;padding:12px;border-radius:8px;margin-bottom:15px">Free food pantries & meals across Nashville 💚<br><a href="https://www.secondharvestmidtn.org/find-resources/find-food/" target="_blank" style="color:#1976D2;font-weight:700">🔗 secondharvestmidtn.org</a></p>
+<div class="res"><h4>🧥 Food & Coats Giveaway</h4><p>📍 Greater St. John M.B. Church<br>2200 26th Ave N, Nashville 37208</p><p>🗓 Sat, Nov 8 • 8AM</p><p>📞 <a href="tel:6158801606">615-880-1606</a></p></div>
+<div class="res"><h4>🍎 Temple Church</h4><p>📍 1041 28th Ave N, Nashville 37208</p><p>🍽 Free meals: Mon–Fri, 11AM–12PM</p><p>📧 office@templechurch.org</p></div>
+<div class="res"><h4>🥦 Rural Hill Care Center</h4><p>📍 Church of Christ</p><p>🕕 Wed: 6–8PM | Thurs: 9–11AM</p></div>
+<div class="res"><h4>🧺 Blessing of Hope</h4><p>📍 5891 Nolensville Pike 37211</p><p>🗓 Sat, Nov 22 • 9AM</p><p>📞 <a href="tel:6158335539">615-833-5539</a></p></div>
+<div class="res"><h4>🍗 Thanksgiving Outreach</h4><p>📍 New Jerusalem Ministries<br>1331 Crossland Ave, Clarksville 37040</p><p>🗓 Sat, Nov 22 • 12–3PM</p><p>📞 <a href="tel:9318965976">931-896-5976</a></p></div>
+<div class="res"><h4>🥣 South Nashville</h4><p>📍 Napier & Sudekum Apartments</p><p>• Sudekum: 1st & 3rd Fri, 10:30AM</p><p>• Napier: 2nd & 4th Fri, 10:30AM</p><p>📍 VOICE Center: 78 Lafayette St</p></div>
+<div class="res"><h4>🥬 FiftyForward (Seniors)</h4><p>📍 174 Rains Ave 37203</p><p>Fresh & frozen food for seniors</p></div>
+<div class="res"><h4>🍞 Bellevue Food Bank</h4><p>📍 7501 Old Harding Pike 37221</p><p>🕕 Tuesdays, 6–7:30PM</p><p>📞 <a href="tel:6152129199">615-212-9199</a></p></div>
+<div class="res"><h4>🥫 Hermitage Area</h4><ul><li>New Hope Baptist: 1st & 3rd Wed, 4:30PM</li><li>Friendship Community: Mon–Thurs, 8AM–4PM</li><li>Hermitage Hills Baptist: Wed 6PM, Thurs 10AM</li><li>Donelson CoC: Tues 9AM, Wed 5PM</li><li>Hermitage UMC: 1st & 3rd Sat, 9:30AM</li><li>St. Philip's: Mon 9AM, Thurs 4PM</li></ul></div>
+<div class="res"><h4>🕊️ Major Providers</h4><p><strong>Second Harvest</strong><br>📍 331 Great Circle Rd 37228<br>📞 <a href="tel:6153293491">615-329-3491</a></p><p><strong>HELP Center</strong><br>📍 213 W Maplewood Ln 37207<br>📞 <a href="tel:6157502145">615-750-2145</a><br>Mon–Wed, 9:30AM–3:30PM</p><p><strong>Salvation Army</strong><br>📍 631 Dickerson Pike 37207<br>📞 <a href="tel:6152420411">615-242-0411</a></p><p><strong>Catholic Charities</strong><br>📍 2013 25th Ave N 37208<br>📞 <a href="tel:6153523087">615-352-3087</a></p></div>
+<div class="res"><h4>🍞 Joy Church (Mt. Juliet)</h4><p>📍 10085 Lebanon Rd 37122</p><p>⏰ Thurs: 4–7PM | Fri: 1–4PM</p><p>📞 <a href="tel:6157735252">615-773-5252</a></p></div>
+<div class="res" style="background:#e7f3ff;border-left-color:#2196F3"><h4 style="color:#1976D2">💡 More Help</h4><p>🔗 <a href="https://www.wttin.org" target="_blank">wttin.org</a></p><p>📞 Health Hotline: <a href="tel:8332273100">833-227-3100</a></p></div>
+</div>
+</div>
+</div>
+<script>
+function openTab(e,t){var n,a,o;for(a=document.getElementsByClassName("tab-content"),n=0;n<a.length;n++)a[n].style.display="none",a[n].classList.remove("active");for(o=document.getElementsByClassName("tab"),n=0;n<o.length;n++)o[n].classList.remove("active");document.getElementById(t).style.display="block",document.getElementById(t).classList.add("active"),e.currentTarget.classList.add("active")}
+function check(e){var t=e.querySelector('input[type="checkbox"]');event.target.tagName!=="INPUT"&&(t.checked=!t.checked),t.checked?e.classList.add("checked"):e.classList.remove("checked")}
+</script>
+</body>
+</html>''')
+
+print(f"✅ Complete GitHub-ready HTML file created!")
+print(f"📁 File: {file_path}")
+print(f"\n📱 INSTRUCTIONS FOR IPHONE:")
+print("1. Go to github.com in Safari")
+print("2. Create new repository called 'meal-planner'")
+print("3. Create new file called 'index.html'")
+print("4. Copy the code I'll provide in next message")
+print("5. Paste into GitHub")
+print("6. Commit the file")
+print("7. Enable GitHub Pages in Settings")
+print("8. Get your clean link: username.github.io/meal-planner")
+print(f"\nFILE: {file_path}")
